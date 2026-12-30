@@ -1,10 +1,11 @@
 # gokz-crosschat
 
-Shares chat, admin messages, map changes, finished runs, new server records,
-global top times and jumpstats between GOKZ servers that use the same MariaDB
-database.
+Shares chat, joins and leaves, admin messages, map changes, finished runs, new
+server records, global top times and jumpstats between GOKZ servers that use
+the same MariaDB database.
 
 ```
+SRS | Bill has joined the server.
 SRS | Bill : anyone up for a race?
 SRS | Bill finished kz_example in PRO 01:23.45 (-00:02.10) [#1/5] [VNL]
 SRS | Bill set a new PRO RECORD on kz_example [VNL]
@@ -20,6 +21,10 @@ Everything except chat is shown in each player's language.
 Admin messages are the ones sent with `sm_say` or `@`. Map changes are the
 ones SourceMod announces, such as `sm_map`. The admin's name is only shown if
 `sm_show_activity` shows it to every player on the sending server.
+
+Leaves show the reason, kicks included. Players who come back within two
+minutes of a map change don't show as leaving and joining. For those who
+don't, the leave shows after the two minutes.
 
 GOKZ shows runs, records, global top times and jumpstats from other servers
 the way it does ones from the same server, with their sounds. Jumpstats follow

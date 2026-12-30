@@ -1,0 +1,19 @@
+"Phrases"
+{
+	"Player Joined"
+	{
+		// Bill has joined the server.
+		"#format"	"{1:s}"
+		"en"		"{1} has joined the server."
+		"chi"		"玩家 {1}进入服务器."
+		"ru"		"{1} присоединился к серверу."
+	}
+	"Player Left"
+	{
+		// Bill has left the server (Disconnect).
+		"#format"	"{1:s},{2:s}"
+		"en"		"{1} has left the server ({2})."
+		"chi"		"玩家 {1}离开了服务器 ({2})."
+		"ru"		"{1} вышел с сервера ({2})."
+	}
+}
