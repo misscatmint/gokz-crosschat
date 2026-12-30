@@ -258,6 +258,15 @@ public void GOKZ_GL_OnNewTopTime(int client, int course, int mode, int timeType,
 }
 
 public void GOKZ_JS_OnLanding(Jump jump) {
+    SendJumpstat(jump);
+}
+
+// GOKZ calls this one instead for players with "Jumpstats Always" on.
+public void GOKZ_JS_OnJumpstatAlways(Jump jump) {
+    SendJumpstat(jump);
+}
+
+void SendJumpstat(const Jump jump) {
     int minTier = gCV_gokz_crosschat_min_jump_tier.IntValue;
     if (minTier == DistanceTier_None ||
         !IsNativeAvailable("GOKZ_JS_GetDistanceTier"))
