@@ -27,9 +27,9 @@ minutes of a map change don't show as leaving and joining. For those who
 don't, the leave shows after the two minutes.
 
 GOKZ shows runs, records, global top times and jumpstats from other servers
-the way it does ones from the same server, with their sounds. Jumpstats follow
-each player's "Min Chat Broadcast Tier" and "Min Sound Broadcast Tier"
-options.
+the way it does ones from the same server, with their sounds. Jumpstats are
+sent from Impressive up and follow each player's "Min Chat Broadcast Tier" and
+"Min Sound Broadcast Tier" options.
 
 Messages starting with `!` or `/`, admin-only chat, private messages and
 messages from gagged players stay on their own server. Lines from other
@@ -40,12 +40,6 @@ servers are only shown and never run as commands.
 Give each server its own `gokz_chat_prefix` in
 `cfg/sourcemod/gokz/gokz-core.cfg`, such as `"{green}SRS {grey}| "`. With
 GOKZ's default (`KZ | `) on every server, nothing shows where a line is from.
-
-`cfg/sourcemod/gokz/gokz-crosschat.cfg`:
-
-- `gokz_crosschat_min_jump_tier` (default 5) - lowest jumpstat tier this
-  server sends to the others: 0 = none, 1 = Meh, 2 = Impressive, 3 = Perfect,
-  4 = Godlike, 5 = Ownage, 6 = Wrecker. Meh covers nearly every normal jump.
 
 ## Requirements
 

@@ -123,7 +123,6 @@ WHERE created < NOW() - INTERVAL 1 DAY";
 
 ConVar gCV_sm_show_activity;
 ConVar gCV_gokz_chat_prefix;
-ConVar gCV_gokz_crosschat_min_jump_tier;
 Database gH_DB;
 // Marks the rows this plugin sent. Empty until the database is ready, and kept
 // as text since it doesn't fit in a cell.
@@ -146,11 +145,6 @@ public void OnPluginStart() {
     LoadTranslations("common.phrases");
     LoadTranslations("gokz-crosschat.phrases");
     gCV_sm_show_activity = FindConVar("sm_show_activity");
-    gCV_gokz_crosschat_min_jump_tier = CreateConVar(
-        "gokz_crosschat_min_jump_tier", "5",
-        "Lowest jumpstat tier to send, 0 = none, 1 = Meh to 6 = Wrecker", _,
-        true, 0.0, true, 6.0);
-    AutoExecConfig(true, "gokz-crosschat", "sourcemod/gokz");
 
     gA_Players = new ArrayList(sizeof(Player));
     for (int client = 1; client <= MaxClients; client++)
@@ -386,15 +380,14 @@ public void GOKZ_JS_OnJumpstatAlways(Jump jump) {
 }
 
 void SendJumpstat(const Jump jump) {
-    int minTier = gCV_gokz_crosschat_min_jump_tier.IntValue;
-    if (minTier == DistanceTier_None ||
-        !IsNativeAvailable("GOKZ_JS_GetDistanceTier"))
+    if (!IsNativeAvailable("GOKZ_JS_GetDistanceTier"))
         return;
 
     int mode = GOKZ_GetCoreOption(jump.jumper, Option_Mode);
     int tier =
         GOKZ_JS_GetDistanceTier(jump.type, mode, jump.distance, jump.offset);
-    if (tier < minTier)
+    // Nearly every normal jump is a Meh, which would be a row per jump.
+    if (tier < DistanceTier_Impressive)
         return;
 
     Message message;
